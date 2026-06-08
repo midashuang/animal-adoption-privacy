@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隱私政策 — 領養吧</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #F4731C;
+      --orange-light: #FFF4EC;
+      --text: #1C1C1E;
+      --secondary: #6C6C70;
+      --border: #E5E5EA;
+      --bg: #F2F2F7;
+      --card: #FFFFFF;
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #F2F2F7;
+        --secondary: #AEAEB2;
+        --border: #38383A;
+        --bg: #000000;
+        --card: #1C1C1E;
+        --orange-light: #2C1A0E;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--orange);
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(244, 115, 28, 0.3);
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    header p {
+      font-size: 14px;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 20px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      padding: 6px 18px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .lang-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .updated-badge {
+      display: inline-block;
+      background: var(--orange-light);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      color: var(--secondary);
+      border: 1px solid var(--border);
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--orange-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-body {
+      padding: 16px 20px;
+      font-size: 15px;
+      color: var(--secondary);
+    }
+
+    .section-body p + p { margin-top: 10px; }
+
+    ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    ul li {
+      padding: 5px 0 5px 20px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      background: var(--orange-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--orange);
+      font-weight: 500;
+    }
+
+    .contact-link {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-link:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+      color: var(--secondary);
+    }
+
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="app-icon">🐾</div>
+  <h1>領養吧 &nbsp;·&nbsp; Privacy Policy</h1>
+  <p>Animal Adoption App</p>
+</header>
+
+<div class="lang-switcher">
+  <button class="lang-btn active" onclick="switchLang('zh')">繁體中文</button>
+  <button class="lang-btn" onclick="switchLang('en')">English</button>
+</div>
+
+<main>
+
+  <!-- 中文版 -->
+  <div id="lang-zh" class="lang-section active">
+    <div class="updated-badge">最後更新：2026 年 6 月</div>
+
+    <div class="intro">
+      「領養吧」由個人開發者製作，致力於保護您的隱私。本政策說明本應用程式如何處理您的資訊。
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🚫</div>
+        <h2>我們不收集的資料</h2>
+      </div>
+      <div class="section-body">
+        <p>本應用程式不會收集、儲存或傳輸任何個人識別資料，包括：</p>
+        <ul>
+          <li>姓名、電子郵件或聯絡資訊</li>
+          <li>裝置識別碼（IDFA 或廣告識別碼）</li>
+          <li>使用行為、瀏覽紀錄或統計分析資料</li>
+          <li>任何形式的帳號資訊（本應用程式無需登入）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📍</div>
+        <h2>位置資訊</h2>
+      </div>
+      <div class="section-body">
+        <p>地圖功能使用 Apple MapKit 框架，可選擇性地在地圖上顯示您目前所在位置（藍色圓點）。</p>
+        <ul>
+          <li>位置權限為<strong>選擇性</strong>，您可隨時在「設定 › 隱私權與安全性 › 定位服務」中關閉</li>
+          <li>位置資訊僅在您的裝置本機處理，不會上傳至任何伺服器</li>
+          <li>本應用程式不會在背景持續追蹤您的位置</li>
+        </ul>
+        <div class="highlight-box">📌 本應用程式不會跨 App 追蹤您的位置或行為</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">❤️</div>
+        <h2>本機儲存（收藏功能）</h2>
+      </div>
+      <div class="section-body">
+        <p>您收藏的動物資料使用 Apple SwiftData 框架儲存於您的裝置本機。</p>
+        <ul>
+          <li>此資料不會上傳至任何外部伺服器</li>
+          <li>刪除應用程式時，所有收藏資料將一併清除</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🌐</div>
+        <h2>外部資料來源</h2>
+      </div>
+      <div class="section-body">
+        <p>本應用程式向政府開放資料平台（data.gov.tw）的「動物認領養」資料集發出網路請求，以取得各地收容所的動物資訊。</p>
+        <ul>
+          <li>此連線不包含任何識別您個人身份的資訊</li>
+          <li>資料由各地方政府動物保護機關提供，非本應用程式自行蒐集</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔒</div>
+        <h2>第三方服務</h2>
+      </div>
+      <div class="section-body">
+        <p>本應用程式<strong>不使用</strong>任何第三方廣告、分析或追蹤服務，例如：</p>
+        <ul>
+          <li>Google Analytics / Firebase</li>
+          <li>Crashlytics / Sentry</li>
+          <li>Facebook SDK / 廣告平台</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">👶</div>
+        <h2>兒童隱私</h2>
+      </div>
+      <div class="section-body">
+        <p>本應用程式不針對 13 歲以下兒童，亦不刻意收集兒童個人資訊。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <h2>政策變更</h2>
+      </div>
+      <div class="section-body">
+        <p>如有重大變更，我們將更新本頁面的「最後更新」日期。繼續使用本應用程式即表示您同意最新版本的隱私政策。</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">✉️</div>
+        <h2>聯絡我們</h2>
+      </div>
+      <div class="section-body">
+        <p>如有任何隱私相關問題，請聯絡：<br>
+        <a class="contact-link" href="mailto:midas4935@gmail.com">midas4935@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- English Version -->
+  <div id="lang-en" class="lang-section">
+    <div class="updated-badge">Last updated: June 2026</div>
+
+    <div class="intro">
+      "領養吧" (Animal Adoption) is developed by an individual developer committed to protecting your privacy. This policy explains how this app handles your information.
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🚫</div>
+        <h2>Data We Do Not Collect</h2>
+      </div>
+      <div class="section-body">
+        <p>This app does not collect, store, or transmit any personally identifiable information, including:</p>
+        <ul>
+          <li>Name, email address, or contact details</li>
+          <li>Device identifiers (IDFA or advertising IDs)</li>
+          <li>Usage behavior, browsing history, or analytics data</li>
+          <li>Account information of any kind (no login is required)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📍</div>
+        <h2>Location Information</h2>
+      </div>
+      <div class="section-body">
+        <p>The map feature uses Apple's MapKit framework to optionally display your current location on the map (as a blue dot).</p>
+        <ul>
+          <li>Location permission is <strong>optional</strong>. You may disable it anytime in Settings › Privacy &amp; Security › Location Services.</li>
+          <li>Location data is processed entirely on your device and is never uploaded to any server.</li>
+          <li>This app does not track your location in the background.</li>
+        </ul>
+        <div class="highlight-box">📌 This app does not track your location or behavior across other apps or websites.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">❤️</div>
+        <h2>On-Device Storage (Favorites)</h2>
+      </div>
+      <div class="section-body">
+        <p>Animals you save to your favorites are stored locally on your device using Apple's SwiftData framework.</p>
+        <ul>
+          <li>This data is never uploaded to any external server.</li>
+          <li>Uninstalling the app permanently deletes all locally stored favorites.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🌐</div>
+        <h2>External Data Source</h2>
+      </div>
+      <div class="section-body">
+        <p>This app makes network requests to the Taiwan government open data platform (data.gov.tw) "Animal Adoption" dataset to retrieve shelter animal listings.</p>
+        <ul>
+          <li>These requests do not include any information that identifies you personally.</li>
+          <li>Data is provided by local government animal protection agencies, not collected by this app.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔒</div>
+        <h2>Third-Party Services</h2>
+      </div>
+      <div class="section-body">
+        <p>This app does <strong>not</strong> use any third-party advertising, analytics, or tracking services, such as:</p>
+        <ul>
+          <li>Google Analytics / Firebase</li>
+          <li>Crashlytics / Sentry</li>
+          <li>Facebook SDK / ad platforms</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">👶</div>
+        <h2>Children's Privacy</h2>
+      </div>
+      <div class="section-body">
+        <p>This app is not directed at children under 13 and does not knowingly collect personal information from children.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <div class="section-body">
+        <p>If we make significant changes, we will update the "Last updated" date on this page. Continued use of the app constitutes acceptance of the updated policy.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">✉️</div>
+        <h2>Contact Us</h2>
+      </div>
+      <div class="section-body">
+        <p>For any privacy-related questions, please contact:<br>
+        <a class="contact-link" href="mailto:midas4935@gmail.com">midas4935@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 領養吧 · Animal Adoption App · All rights reserved
+</footer>
+
+<script>
+  function switchLang(lang) {
+    document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
